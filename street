@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Street Meet Gorzów</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial Black, Arial, sans-serif;
+}
+
+body {
+    background: black;
+    color: white;
+}
+
+.overlay {
+    min-height: 100vh;
+    padding: 30px;
+}
+
+/* LOGO */
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    width: 140px;
+    filter: drop-shadow(0 0 20px red);
+}
+
+/* IG BUTTON */
+.social {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.social a {
+    display: inline-block;
+    padding: 12px 35px;
+    border: 2px solid red;
+    color: red;
+    text-decoration: none;
+    letter-spacing: 2px;
+    border-radius: 30px;
+    box-shadow: 0 0 20px rgba(255,0,0,0.6);
+    transition: 0.3s;
+}
+
+.social a:hover {
+    background: red;
+    color: black;
+    box-shadow: 0 0 40px red;
+}
+
+/* PRODUKTY */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: #0b0b0b;
+    border: 2px solid red;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255,0,0,0.4);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: red;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+button {
+    background: red;
+    border: none;
+    padding: 12px 20px;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+/* KOSZYK */
+.cart {
+    max-width: 600px;
+    margin: 70px auto;
+    background: #111;
+    border: 2px solid red;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,0,0,0.6);
+}
+
+.cart h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.cart ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.cart li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.total {
+    text-align: right;
+    color: red;
+    font-size: 1.4rem;
+}
+
+/* GALERIA */
+.gallery {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-size: 2.5rem;
+    color: red;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px red;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid red;
+    box-shadow: 0 0 25px rgba(255,0,0,0.6);
+    transition: 0.4s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px red;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+<!-- LOGO -->
+<div class="logo">
+    <img src="logo.png" alt="Street Meet Gorzów">
+</div>
+
+<!-- INSTAGRAM -->
+<div class="social">
+    <a href="https://instagram.com/streetmeetgorzow" target="_blank">
+        Instagram @streetmeetgorzow
+    </a>
+</div>
+
+<!-- SKLEP -->
+<section class="products">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+        <h2>Koszulka SMG</h2>
+        <div class="price">89 zł</div>
+        <button onclick="addToCart('Koszulka SMG', 89)">Dodaj do koszyka</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+        <h2>Bluza Street Meet</h2>
+        <div class="price">300 zł</div>
+        <button onclick="addToCart('Bluza Street Meet', 300)">Dodaj do koszyka</button>
+    </div>
+</section>
+
+<!-- KOSZYK -->
+<section class="cart">
+    <h2>🛒 Koszyk</h2>
+    <ul id="cart-items"></ul>
+    <div class="total">Suma: <span id="total">0</span> zł</div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery">
+    <h2>Galeria Meetów</h2>
+    <div class="gallery-grid">
+        <img src="gallery/1.jpg">
+        <img src="gallery/2.jpg">
+        <img src="gallery/3.jpg">
+        <img src="gallery/4.jpg">
+        <img src="gallery/5.jpg">
+    </div>
+</section>
+
+</div>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    total += price;
+    renderCart();
+}
+
+function renderCart() {
+    const list = document.getElementById("cart-items");
+    list.innerHTML = "";
+    cart.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} <strong>${item.price} zł</strong>`;
+        list.appendChild(li);
+    });
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
